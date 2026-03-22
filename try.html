@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Childhood Memory ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ff4d6d;
+    color: white;
+    text-align: center;
+}
+
+/* Container */
+.container {
+    margin-top: 40px;
+    padding: 10px;
+}
+
+/* Heading */
+h1 {
+    font-size: 22px;
+}
+
+/* Gallery Grid (PC) */
+/* Gallery Grid (PC) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding: 15px;
+}
+
+/* Square Images */
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* 📱 Mobile: FIXED 2 columns (→ 6 rows for 12 images) */
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    }
+}
+button {
+    margin: 20px 0;
+    padding: 12px;
+    width: 200px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 15px;
+}
+
+/* 📱 Mobile Optimization */
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 18px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+        gap: 8px;
+        padding: 10px;
+    }
+
+    button {
+        width: 80%;
+        font-size: 14px;
+    }
+}
+/* Image animation */
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+
+    /* Glow effect */
+    border: 3px solid white;
+    box-shadow: 0 0 10px rgba(255,255,255,0.6);
+
+    animation: glow 2s infinite alternate;
+}
+
+/* Glow Animation */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 8px rgba(255,255,255,0.5),
+                    0 0 15px rgba(255, 100, 150, 0.6);
+    }
+    100% {
+        box-shadow: 0 0 15px rgba(255,255,255,0.9),
+                    0 0 30px rgba(255, 50, 120, 1);
+    }
+}
+
+/* Stagger effect (each image delay) */
+.gallery img:nth-child(1) { animation-delay: 0.1s; }
+.gallery img:nth-child(2) { animation-delay: 0.2s; }
+.gallery img:nth-child(3) { animation-delay: 0.3s; }
+.gallery img:nth-child(4) { animation-delay: 0.4s; }
+.gallery img:nth-child(5) { animation-delay: 0.5s; }
+.gallery img:nth-child(6) { animation-delay: 0.6s; }
+.gallery img:nth-child(7) { animation-delay: 0.7s; }
+.gallery img:nth-child(8) { animation-delay: 0.8s; }
+.gallery img:nth-child(9) { animation-delay: 0.9s; }
+.gallery img:nth-child(10){ animation-delay: 1s; }
+.gallery img:nth-child(11){ animation-delay: 1.1s; }
+.gallery img:nth-child(12){ animation-delay: 1.2s; }
+
+/* Animation keyframe */
+@keyframes fadeZoom {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hover effect */
+.gallery img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+/* Popup background */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+/* Zoomed image */
+.popup img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 15px;
+    animation: zoomIn 0.3s ease;
+}
+
+/* Animation */
+@keyframes zoomIn {
+    from {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    color: #ffdde1;
+    animation: floatUp 8s linear forwards;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Slow floating animation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.3);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+   <audio id="music1" src="ch1.mp3"></audio>
+<audio id="music2" src="ch2.mp3"></audio>
+<audio id="music3" src="ch10.mp3"></audio>
+<audio id="music4" src="ch8.mp3"></audio>
+<audio id="music5" src="ch5.mp3"></audio>
+<audio id="music6" src="ch6.mp3"></audio>
+<audio id="music7" src="ch7.mp3"></audio>
+<audio id="music8" src="ch4.mp3"></audio>
+<audio id="music9" src="ch9.mp3"></audio>
+<audio id="music10" src="ch3.mp3"></audio>
+<audio id="music11" src="ch11.mp3"></audio>
+<audio id="music12" src="song.mp3"></audio>
+
+<div class="container">
+    <h1> Childhood Memory 📸</h1>
+
+    <div class="gallery">
+        <img src="prachi1.jpeg" onclick="openImage(this.src, 1)">
+<img src="prachi2.jpeg" onclick="openImage(this.src, 2)">
+<img src="prachi3.jpeg" onclick="openImage(this.src, 3)">
+<img src="prachi4.jpeg" onclick="openImage(this.src, 4)">
+<img src="prachi5.jpeg" onclick="openImage(this.src, 5)">
+<img src="prachi6.jpeg" onclick="openImage(this.src, 6)">
+<img src="prachi7.jpeg" onclick="openImage(this.src, 7)">
+<img src="prachi8.jpeg" onclick="openImage(this.src, 8)">
+<img src="prachi9.jpeg" onclick="openImage(this.src, 9)">
+<img src="prachi10.jpeg" onclick="openImage(this.src, 10)">
+<img src="prachi11.jpeg" onclick="openImage(this.src, 11)">
+<img src="prachi12.jpeg" onclick="openImage(this.src, 12)">
+    </div>
+    <div id="popup" class="popup" onclick="closeImage()">
+    <img id="popupImg">
+</div>
+
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+
+<script>
+function goBack() {
+    window.location.href = "index.html";
+}
+
+/* Open image popup */
+function stopAllMusic() {
+    for (let i = 1; i <= 12; i++) {
+        const audio = document.getElementById("music" + i);
+        audio.pause();
+        audio.currentTime = 0;
+    }
+}
+
+function openImage(src, index) {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popupImg").src = src;
+
+    stopAllMusic();
+
+    const music = document.getElementById("music" + index);
+    music.currentTime = 0;
+    music.play();
+}
+/* Close popup */
+function closeImage() {
+    document.getElementById("popup").style.display = "none";
+
+    // Stop all music
+    for (let i = 1; i <= 12; i++) {
+        const audio = document.getElementById("music" + i);
+        audio.pause();
+        audio.currentTime = 0;
+    }
+}
+
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (16 + Math.random() * 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+/* Start animation */
+setInterval(createHeart, 1200);
+</script>
+
+</body>
+</html>

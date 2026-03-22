@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #ff758c, #ff4d6d, #ff99ac);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 80px;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+.gift-box {
+    font-size: 80px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+}
+
+.message {
+    display: none;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* Animation */
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+button {
+    margin-top: 30px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+}/* Hidden gift content */
+.gift-content {
+    display: none;
+    margin-top: 20px;
+}
+
+/* Square photo box with rotation */
+.photo-box {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    transform: rotate(60deg);
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    animation: openBox 0.6s ease;
+}
+
+/* Fix image rotation inside */
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-60deg);
+}
+
+/* Opening animation */
+@keyframes openBox {
+    from {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(60deg);
+        opacity: 1;
+    }
+}
+/* Gift Box Structure */
+/* Gift container */
+.gift {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin: 40px auto;
+    cursor: pointer;
+}
+
+/* Box base */
+.box {
+    width: 100%;
+    height: 100%;
+    background: #ffcc00;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+/* Lid */
+.lid {
+    position: absolute;
+    width: 110%;
+    height: 40px;
+    background: #ff4d6d;
+    top: -35px;
+    left: -5%;
+    border-radius: 10px;
+    transition: 0.6s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Ribbon vertical (smaller) */
+.ribbon-vertical {
+    position: absolute;
+    width: 10px;        /* reduced */
+    height: 100%;
+    background: #ff4d6d;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Ribbon horizontal (smaller) */
+.ribbon-horizontal {
+    position: absolute;
+    height: 10px;       /* reduced */
+    width: 100%;
+    background: #ff4d6d;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Bow (smaller) */
+.bow {
+    position: absolute;
+    top: -30px;         /* adjusted */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;        /* reduced */
+    height: 12px;       /* reduced */
+    background: #ff4d6d;
+    border-radius: 50%;
+    box-shadow: 
+        -12px 0 #ff4d6d,
+        12px 0 #ff4d6d;
+}
+
+/* Lid open animation */
+.gift.open .lid {
+    transform: rotate(-110deg) translate(-20px, -40px);
+}
+
+
+/* Gift content */
+.gift-content {
+    display: none;
+}
+
+/* Glowing rotating photo */
+.photo-box {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    transform: rotate(60deg);
+    border-radius: 20px;
+    overflow: hidden;
+    animation: rotateBox 6s linear infinite;
+    box-shadow: 0 0 20px #fff, 0 0 40px #ff4d6d;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-60deg);
+}
+
+/* Rotation */
+@keyframes rotateBox {
+    from { transform: rotate(60deg); }
+    to { transform: rotate(420deg); }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: white;
+    top: 0;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+.bow {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 20px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    box-shadow: 
+        -20px 0 #ff4d6d,
+        20px 0 #ff4d6d;
+}
+/* Heart blast */
+.blast-heart {
+    position: fixed;
+    font-size: 20px;
+    pointer-events: none;
+    animation: blast 1.5s ease-out forwards;
+}
+
+/* Explosion animation */
+@keyframes blast {
+    0% {
+        transform: scale(0.5) translate(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5) translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+/* Background hearts layer */
+#heart-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* clicks pass through */
+    z-index: 0; /* behind everything */
+}
+
+/* Make content stay above */
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Pop hearts */
+.bg-heart {
+    position: absolute;
+    font-size: 16px;
+    animation: popBg 1.5s ease-out forwards;
+    opacity: 0;
+}
+
+/* Animation */
+@keyframes popBg {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    30% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-50px) scale(0.8);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+<div id="heart-bg"></div>
+
+<div class="container">
+    <h1>🎁 A Special Gift For You</h1>
+
+    <!-- Gift Box -->
+    <div class="gift" onclick="openGift()">
+    <div class="lid"></div>
+    <div class="box"></div>
+    
+    <div class="ribbon-horizontal"></div>
+</div>
+    </div>
+
+    <!-- Gift Content -->
+    <div id="giftContent" class="gift-content">
+        <div class="photo-box">
+            <img src="prachi.jpg.jpeg">
+        </div>
+
+        <button onclick="showMessage()">Open 💖</button>
+
+        <div id="msg" class="message">
+            You are my greatest happiness ❤️
+        </div>
+    </div>
+
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- Music -->
+<audio id="music" preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+<script>
+function openGift() {
+    const gift = document.querySelector(".gift");
+    gift.classList.add("open");
+
+    setTimeout(() => {
+        document.getElementById("giftContent").style.display = "block";
+    }, 500);
+
+    document.getElementById("music").play();
+
+    // Confetti
+    for (let i = 0; i < 80; i++) {
+        createConfetti();
+    }
+
+    // 💖 Heart blast
+    blastHearts();
+}
+
+
+function showMessage() {
+    document.getElementById("msg").style.display = "block";
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+
+/* Confetti generator */
+function createConfetti() {
+    const conf = document.createElement("div");
+    conf.classList.add("confetti");
+
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360},100%,70%)`;
+
+    document.body.appendChild(conf);
+
+    setTimeout(() => conf.remove(), 3000);
+}
+function blastHearts() {
+    const emojis = ["❤️","💖","💕","💘"];
+
+    for (let i = 0; i < 80; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("blast-heart");
+
+        heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+        // random direction
+        const x = (Math.random() - 0.5) * 600 + "px";
+        const y = (Math.random() - 0.5) * 600 + "px";
+
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+
+        heart.style.left = "50%";
+        heart.style.top = "40%";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1500);
+    }
+}
+</script>
+</html>
